@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "delvargo.stayawake",
+  "name": "Stay Awake",
+  "version": "1.0.0",
+  "author": "delvargo",
+  "description": "Prevent the screen from turning off — toggle or timed sessions from the bar.",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "StayAwake.qml"
+  },
+  "barWidget": {
+    "displayName": "Stay Awake",
+    "description": "Keep the screen on from the bar, on demand or for a timed session.",
+    "category": "Tools",
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "defaults": {}
+  }
+}

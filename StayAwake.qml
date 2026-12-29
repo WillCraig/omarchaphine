@@ -6,10 +6,12 @@ import qs.Commons as Commons
 import qs.Ui
 
 // Stay Awake — an Amphetamine-style bar toggle that prevents the screen from
-// turning off. Click the bar button to open a dropdown menu:
+// turning off. Left-click the bar button to open a dropdown menu:
 //
 //   • "Stay Awake" — toggle sleep prevention on/off (checkmark = on)
 //   • "For 1 hour / 2 hours / 4 hours" — timed sessions that auto-release
+//
+// Right-click is a shortcut that toggles stay-awake off / on indefinitely.
 //
 // Third-party bar widgets can't reach the shell's first-party omarchy.idle
 // service object, so this drives the same state through the public CLI:
@@ -143,11 +145,14 @@ BarWidget {
     active: root.awake
     tooltipText: root.secondsRemaining > 0
       ? "Stay awake: " + root.formatRemaining()
-      : (root.awake ? "Stay awake is on — click for menu"
-                    : "Stay awake is off — click for menu")
+      : (root.awake ? "Stay awake is on — left-click for menu, right-click to turn off"
+                    : "Stay awake is off — left-click for menu, right-click to stay awake")
     onPressed: function(btn) {
       if (btn === Qt.LeftButton) {
         root.menuOpen = !root.menuOpen
+      } else if (btn === Qt.RightButton) {
+        root.toggleStayAwake()
+        root.menuOpen = false
       }
     }
   }

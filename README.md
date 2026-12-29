@@ -24,10 +24,12 @@ That's it. Omarchy clones the plugin, validates it, and puts it on your bar. Upd
 
 ## Use
 
-Click the circle in your bar to drop the menu:
+Left-click the circle in your bar to drop the menu:
 
 - **Stay Awake** — toggle sleep prevention on/off (checkmark = on)
 - **For 1 hour / 2 hours / 4 hours** — timed sessions that release automatically, with a notification when they end
+
+Right-click is a quick shortcut: it toggles between off and indefinite stay-awake without opening the menu.
 
 The button turns into a filled, urgent-coloured `●` while sleep is blocked and stays in sync with every other way of flipping the same switch (the built-in StayAwake indicator, `omarchy toggle idle`, a keybinding…) because it reads the live state every 3 seconds.
 
